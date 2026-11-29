@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;650;700&amp;display=swap">
-    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=pages">
+    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=studio">
     <script src="assets/rinsa-storefront.js?v=pages" defer></script>
   </head>
   <body id="top">
@@ -33,10 +33,10 @@
     <main id="main" class="subpage">
       <nav class="breadcrumb wrap" aria-label="Ścieżka nawigacji"><a href="index.html">Home</a><span aria-current="page">Myjka RINSA</span></nav>
       <section class="product" id="produkt" aria-labelledby="product-title">
-        <div class="product__inner wrap" data-reveal>
+        <div class="product__inner wrap product__inner--detail">
           <div class="gallery" aria-label="Galeria myjki RINSA">
             <div class="gallery__main">
-              <img id="gallery-image" data-photo src="assets/rinsa-rose-front.webp" alt="Myjka RINSA bez pędzli" width="640" height="800" loading="lazy">
+              <img id="gallery-image" data-photo src="assets/rinsa-rose-front.webp" alt="Myjka RINSA bez pędzli" width="700" height="700" fetchpriority="high">
             </div>
             <div class="gallery__controls" role="group" aria-label="Ujęcia produktu">
               <button class="thumbnail" type="button" aria-label="Myjka RINSA" aria-pressed="true" aria-controls="gallery-image" data-photo data-alt="Myjka RINSA bez pędzli"><img src="assets/rinsa-rose-front.webp" width="64" height="64" alt="" loading="lazy"></button>
@@ -44,13 +44,21 @@
               <button class="thumbnail" type="button" aria-label="Myjka z pędzlami obok" aria-pressed="false" aria-controls="gallery-image" data-alt="Myjka i pędzle na różowym podeście"><img src="assets/rinsa-rose-ritual.webp" width="64" height="64" alt="" loading="lazy"></button>
             </div>
           </div>
-          <div class="product__copy">
+          <div class="product__copy product__buybox">
+            <p class="product__eyebrow">Elektryczna pielęgnacja pędzli</p>
             <h1 id="product-title">Myjka do pędzli RINSA</h1>
             <div class="product__pricing"><p class="price">89,99 USD <small>brutto</small></p><span>Darmowa dostawa</span></div>
-            <p>Akumulatorowa myjka do regularnego czyszczenia pędzli do makijażu. Pokrywa utrzymuje pędzle na miejscu, a przez przydymioną komorę możesz obserwować mycie.</p>
-            <dl class="specs"><div><dt>Kolor</dt><dd>Perłowa biel</dd></div><div><dt>Zasilanie</dt><dd>Akumulatorowe</dd></div></dl>
-            <p class="product__help">Masz pytanie o myjkę? <a href="kontakt.html">Napisz do nas</a>.</p>
             <button class="button button--solid product__add" type="button" data-purchase>Dodaj do koszyka</button>
+            <p class="product__lead">Podkład, puder i róż zostają na włosiu po każdym makijażu. RINSA pomaga domyć pędzle i przygotować je do kolejnego użycia.</p>
+            <ul class="product__features">
+              <li><strong>Obsługa jednym przyciskiem</strong><span>Umieść pędzle, naciśnij przycisk i uruchom mycie.</span></li>
+              <li><strong>Pokrywa trzyma pędzle na miejscu</strong><span>Otwory w pokrywie pasują do różnych grubości trzonków.</span></li>
+              <li><strong>Widzisz, jak przebiega mycie</strong><span>Przez przezroczystą komorę możesz obserwować włosie.</span></li>
+            </ul>
+            <details class="product__spec"><summary>Szczegóły produktu</summary>
+              <dl class="specs"><div><dt>Kolor</dt><dd>Perłowa biel</dd></div><div><dt>Zasilanie</dt><dd>Akumulatorowe</dd></div></dl>
+            </details>
+            <div class="product__links"><a href="#jak-dziala">Jak używać</a><a href="#pytania">Najczęstsze pytania</a></div>
           </div>
         </div>
       </section>
@@ -74,6 +82,17 @@
               <div><h3>Naciśnij przycisk</h3><p>Uruchom mycie. Po zakończeniu wyjmij pędzle i odłóż je do wyschnięcia.</p></div>
             </li>
           </ol>
+        </div>
+      </section>
+      <section class="faq" id="pytania" aria-labelledby="faq-title">
+        <div class="faq__inner wrap">
+          <div><h2 id="faq-title">Najczęstsze pytania</h2><p>Masz inne pytanie? <a href="kontakt.html">Skontaktuj się z nami</a>.</p></div>
+          <div class="faq__items">
+            <details><summary>Do jakich pędzli pasuje myjka?</summary><p>Pokrywa ma otwory o różnych rozmiarach. Wybierz otwór, który stabilnie utrzymuje trzonek, i ustaw pędzel włosiem w dół.</p></details>
+            <details><summary>Jak używać RINSA?</summary><p>Przygotuj komorę według instrukcji, umieść pędzle w pokrywie i naciśnij przycisk. Po myciu odłóż pędzle do wyschnięcia.</p></details>
+            <details><summary>Ile kosztuje dostawa?</summary><p>Dostawa zamówienia RINSA jest darmowa. Cena jednej myjki to 89,99 USD brutto.</p></details>
+            <details><summary>Czy mogę już złożyć zamówienie?</summary><p>Koszyk pozwala sprawdzić cenę i ilość. Zamówienia i płatności uruchomimy po starcie sklepu.</p></details>
+          </div>
         </div>
       </section>
     </main>

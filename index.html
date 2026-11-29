@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;650;700&amp;display=swap">
-    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=pages">
+    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=studio">
     <script src="assets/rinsa-storefront.js?v=pages" defer></script>
   </head>
   <body id="top">
@@ -118,15 +118,27 @@
         </div>
       </section>
 
+      <section class="faq" id="pytania" aria-labelledby="faq-title">
+        <div class="faq__inner wrap">
+          <div><h2 id="faq-title">Najczęstsze pytania</h2><p>Masz inne pytanie? <a href="kontakt.html">Skontaktuj się z nami</a>.</p></div>
+          <div class="faq__items">
+            <details><summary>Do jakich pędzli pasuje myjka?</summary><p>Pokrywa ma otwory o różnych rozmiarach. Wybierz otwór, który stabilnie utrzymuje trzonek, i ustaw pędzel włosiem w dół.</p></details>
+            <details><summary>Jak używać RINSA?</summary><p>Przygotuj komorę według instrukcji, umieść pędzle w pokrywie i naciśnij przycisk. Po myciu odłóż pędzle do wyschnięcia.</p></details>
+            <details><summary>Ile kosztuje dostawa?</summary><p>Dostawa zamówienia RINSA jest darmowa. Cena jednej myjki to 89,99 USD brutto.</p></details>
+            <details><summary>Czy mogę już złożyć zamówienie?</summary><p>Koszyk pozwala sprawdzić cenę i ilość. Zamówienia i płatności uruchomimy po starcie sklepu.</p></details>
+          </div>
+        </div>
+      </section>
+
       <section class="contact" id="kontakt" aria-labelledby="contact-title">
         <div class="contact__inner wrap" data-reveal>
           <div>
             <h2 id="contact-title">Kontakt</h2>
-            <p>Zapytaj o myjkę, sposób użycia lub swoje zamówienie. Wybierz temat, żeby ułatwić nam odpowiedź.</p>
-            <details id="pytania"><summary>Gdzie zobaczę szczegóły produktu?</summary><p>Zdjęcia, cenę i wariant znajdziesz na <a href="produkt.html">karcie produktu</a>.</p></details>
-            <details><summary>Jak przygotować pędzle do mycia?</summary><p>Zobacz <a href="#jak-dziala">trzy kroki mycia</a> i poznaj elementy urządzenia.</p></details>
+            <p>Chcesz dobrać myjkę do swoich pędzli albo zapytać o dostawę? Wybierz temat i wpisz swoje pytanie.</p>
+            <a class="contact__faq" href="#pytania">Zobacz najczęstsze pytania</a>
           </div>
           <form id="contact-form">
+            <h2 class="contact__form-title">Napisz do RINSA</h2>
             <label for="contact-topic">Temat</label><select id="contact-topic"><option>Pytanie o produkt</option><option>Obsługa urządzenia</option><option>Zamówienie</option><option>Inna sprawa</option></select>
             <label for="rinsa-email">Adres e-mail</label>
             <input id="rinsa-email" type="email" autocomplete="email" required>
