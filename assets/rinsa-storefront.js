@@ -61,7 +61,13 @@ document.querySelector('[data-cart-remove]').addEventListener('click', () => {
   emptyCart.querySelector('a').focus();
 });
 for (const link of document.querySelectorAll('[data-cart-browse]')) {
-  link.addEventListener('click', () => purchase.close());
+  link.addEventListener('click', event => {
+    purchase.close();
+    if (window.location.pathname.endsWith('/produkt.html')) {
+      event.preventDefault();
+      document.querySelector('#product-title').scrollIntoView({ block: 'center' });
+    }
+  });
 }
 purchase.addEventListener('click', event => {
   if (event.target !== purchase) return;
@@ -70,7 +76,7 @@ purchase.addEventListener('click', event => {
 });
 renderCart();
 
-contactForm.addEventListener('submit', event => {
+contactForm?.addEventListener('submit', event => {
   event.preventDefault();
   formStatus.textContent = 'Wysyłka wiadomości będzie dostępna po uruchomieniu sklepu.';
   formStatus.hidden = false;
@@ -125,13 +131,3 @@ if (!reduceMotion.matches && 'IntersectionObserver' in window) {
   }
 }
 
-const diagram = document.querySelector('.how__diagram');
-const captions = {lid:'Pokrywa utrzymuje trzonki pędzli na miejscu.', chamber:'Przez przydymioną komorę możesz obserwować mycie włosia.', power:'W podstawie znajduje się przycisk uruchamiający mycie.'};
-const partButtons = document.querySelectorAll('.part-controls button');
-for (const button of partButtons) {
-  button.addEventListener('click', () => {
-    diagram.dataset.part = button.dataset.part;
-    document.querySelector('#part-caption').textContent = captions[button.dataset.part];
-    for (const item of partButtons) item.setAttribute('aria-pressed', String(item === button));
-  });
-}
