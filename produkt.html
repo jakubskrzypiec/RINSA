@@ -16,11 +16,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
     />
-    <link
-      rel="stylesheet"
-      href="assets/rinsa-storefront.css?v=gallery-complete"
-    />
-    <script src="assets/rinsa-storefront.js?v=gallery-pln" defer></script>
+    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=offer-fit" />
+    <script src="assets/rinsa-storefront.js?v=offer-quantity" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -230,20 +227,70 @@
             </h1>
             <p class="product__name">Elektryczna myjka do pędzli RINSA</p>
             <div class="product__purchase">
+              <div class="product__offer-label">
+                <span>Oferta specjalna</span
+                ><strong>Oszczędzasz 40,01 zł</strong>
+              </div>
               <div class="product__pricing">
-                <p class="price">89,99 zł <small>brutto</small></p>
-                <span>Darmowa dostawa</span>
+                <div>
+                  <p class="product__regular">
+                    Cena regularna <del>130,00 zł</del>
+                  </p>
+                  <p class="price">89,99 zł <small>brutto</small></p>
+                </div>
               </div>
               <p class="product__delivery">
                 Perłowa biel <span>·</span> Zasilanie akumulatorowe
               </p>
-              <button
-                class="button button--solid product__add"
-                type="button"
-                data-purchase
-              >
-                Dodaj do koszyka
-              </button>
+              <div class="product__buy-row">
+                <div
+                  class="product__quantity"
+                  role="group"
+                  aria-label="Wybierz ilość"
+                >
+                  <button
+                    type="button"
+                    data-product-step="-1"
+                    aria-label="Zmniejsz liczbę sztuk"
+                    disabled
+                  >
+                    −</button
+                  ><output id="product-quantity" aria-live="polite">1</output
+                  ><button
+                    type="button"
+                    data-product-step="1"
+                    aria-label="Zwiększ liczbę sztuk"
+                  >
+                    +
+                  </button>
+                </div>
+                <button
+                  class="button button--solid product__add"
+                  type="button"
+                  data-purchase
+                  data-purchase-quantity
+                >
+                  Dodaj do koszyka <span aria-hidden="true">·</span>
+                  <span data-product-total>89,99 zł</span>
+                </button>
+              </div>
+              <div class="product__shipping">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M3 5h11v12H3zM14 9h4l3 4v4h-7M14 13h7" />
+                  <circle cx="7" cy="18" r="2" />
+                  <circle cx="18" cy="18" r="2" />
+                </svg>
+                <div>
+                  <strong>Darmowa dostawa</strong
+                  ><span>89,99 zł za sztukę. Bez kosztów dostawy.</span>
+                </div>
+              </div>
             </div>
             <p class="product__lead">
               Podkład, puder i róż zostają na włosiu po każdym makijażu. RINSA

@@ -45,9 +45,34 @@ function setQuantity(nextQuantity) {
   renderCart();
 }
 
+let productQuantity = 1;
+const productQuantityOutput = document.querySelector("#product-quantity");
+const productTotal = document.querySelector("[data-product-total]");
+const productSteps = [...document.querySelectorAll("[data-product-step]")];
+for (const step of productSteps) {
+  step.addEventListener("click", () => {
+    productQuantity = Math.max(
+      1,
+      Math.min(maxQuantity, productQuantity + Number(step.dataset.productStep)),
+    );
+    productQuantityOutput.textContent = productQuantity;
+    productTotal.textContent = priceFormat.format(
+      (productQuantity * unitPriceCents) / 100,
+    );
+    for (const control of productSteps)
+      control.disabled =
+        Number(control.dataset.productStep) < 0
+          ? productQuantity === 1
+          : productQuantity === maxQuantity;
+  });
+}
+
 for (const button of document.querySelectorAll("[data-purchase]")) {
   button.addEventListener("click", () => {
-    setQuantity(quantity + 1);
+    setQuantity(
+      quantity +
+        (button.hasAttribute("data-purchase-quantity") ? productQuantity : 1),
+    );
     purchase.showModal();
   });
 }
@@ -164,6 +189,7 @@ photoViewer?.addEventListener("click", (event) => {
 });
 for (const [index, thumbnail] of thumbnails.entries()) {
   thumbnail.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
     let targetIndex =
