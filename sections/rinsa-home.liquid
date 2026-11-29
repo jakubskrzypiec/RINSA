@@ -1,0 +1,82 @@
+{%- liquid
+  assign featured_product = section.settings.product
+  assign shop_link = featured_product.url | default: routes.all_products_collection_url
+  assign buy_link = shop_link
+  if featured_product.has_only_default_variant and featured_product.available
+    assign buy_link = routes.cart_url | append: '/' | append: featured_product.selected_or_first_available_variant.id | append: ':1'
+  endif
+-%}
+
+<a class="skip-link" href="#rinsa-main">Przejd� do tre�ci</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="{{ routes.root_url }}" aria-label="RINSA - strona g��wna">
+      <img src="{{ 'rinsa-logo-czarne.png' | asset_url }}" width="132" height="30" alt="RINSA">
+    </a>
+    <nav aria-label="Menu g��wne" class="site-nav">
+      <a href="{{ routes.root_url }}" aria-current="page">Home</a>
+      <a href="{{ shop_link }}">Shop Now</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="rinsa-main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__floor" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <h1 id="hero-title">Czyste <br>p�dzle.<br><span>Prosty rytua�.</span></h1>
+        <p>Elektryczna myjka do p�dzli RINSA. Prostszy spos�b na usuwanie resztek makija�u z p�dzli.</p>
+        <div class="hero__actions">
+          <a class="button button--solid" href="{{ buy_link }}">Kup teraz <span aria-hidden="true">?</span></a>
+          <a class="button button--outline" href="{{ shop_link }}">Zobacz produkt</a>
+        </div>
+      </div>
+
+      <figure class="hero__figure" id="produkt">
+        <div class="hero__shadow" aria-hidden="true"></div>
+        {% if section.settings.hero_image != blank %}
+          {{ section.settings.hero_image | image_url: width: 1000 | image_tag: class: 'hero__product', widths: '360, 540, 760, 1000', sizes: '(max-width: 760px) 250px, 340px', loading: 'eager', fetchpriority: 'high', alt: 'Elektryczna myjka do p�dzli RINSA' }}
+        {% else %}
+          <img class="hero__product" src="{{ 'rinsa-product.webp' | asset_url }}" alt="Elektryczna myjka do p�dzli z trzema p�dzlami w komorze" width="353" height="743" fetchpriority="high">
+        {% endif %}
+      </figure>
+    </div>
+  </section>
+
+  <section id="kontakt" class="contact" aria-labelledby="contact-title">
+    <div class="contact__inner">
+      <div class="contact__copy">
+        <h2 id="contact-title">Kontakt</h2>
+        <p>Masz pytanie o produkt lub zam�wienie? Napisz do nas.</p>
+      </div>
+      {% form 'contact', id: 'rinsa-contact-form', class: 'contact-form' %}
+        {% if form.posted_successfully? %}<p role="status">Dzi�kujemy za wiadomo��.</p>{% endif %}
+        {% if form.errors %}<div role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+        <label for="rinsa-email">Adres e-mail</label>
+        <input id="rinsa-email" type="email" name="contact[email]" value="{{ form.email | escape }}" autocomplete="email" required>
+        <label for="rinsa-message">Wiadomo��</label>
+        <textarea id="rinsa-message" name="contact[body]" rows="3" required>{{ form.body | escape }}</textarea>
+        <button class="button button--solid" type="submit">Wy�lij wiadomo��</button>
+      {% endform %}
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="brand" href="{{ routes.root_url }}" aria-label="RINSA - strona g��wna">
+    <img src="{{ 'rinsa-logo-czarne.png' | asset_url }}" width="104" height="24" alt="RINSA">
+  </a>
+  <small>c {{ 'now' | date: '%Y' }} RINSA</small>
+</footer>
+
+{% schema %}
+{
+  "name": "Strona g��wna RINSA",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Produkt do sprzeda�y" },
+    { "type": "image_picker", "id": "hero_image", "label": "Zdj�cie produktu z przezroczystym t�em" }
+  ]
+}
+{% endschema %}
