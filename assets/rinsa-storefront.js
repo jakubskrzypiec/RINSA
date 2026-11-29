@@ -18,6 +18,18 @@ let y = 0;
 let targetX = 0;
 let targetY = 0;
 let frame = 0;
+let scrollFrame = 0;
+
+function syncScroll() {
+  scrollFrame = 0;
+  const { top, height } = stage.getBoundingClientRect();
+  const progress = Math.min(1, Math.max(0, -top / height));
+  stage.style.setProperty('--scroll', progress.toFixed(4));
+}
+
+function scheduleScroll() {
+  if (!reduceMotion.matches && !scrollFrame) scrollFrame = requestAnimationFrame(syncScroll);
+}
 
 function drawParallax() {
   x += (targetX - x) * .125;
@@ -40,13 +52,24 @@ stage.addEventListener('pointermove', event => {
   setTarget(2 * (event.clientX - bounds.left) / bounds.width - 1,
     2 * (event.clientY - bounds.top) / bounds.height - 1);
 }, { passive: true });
-stage.addEventListener('pointerleave', () => setTarget(0, 0));
+stage.addEventListener('pointerleave', () => {
+  if (!reduceMotion.matches && finePointer.matches) setTarget(0, 0);
+});
+window.addEventListener('scroll', scheduleScroll, { passive: true });
+window.addEventListener('resize', scheduleScroll, { passive: true });
+scheduleScroll();
 reduceMotion.addEventListener('change', () => {
-  if (!reduceMotion.matches) return;
+  if (!reduceMotion.matches) {
+    scheduleScroll();
+    return;
+  }
   cancelAnimationFrame(frame);
+  cancelAnimationFrame(scrollFrame);
   frame = x = y = targetX = targetY = 0;
+  scrollFrame = 0;
   stage.style.removeProperty('--mx');
   stage.style.removeProperty('--my');
+  stage.style.removeProperty('--scroll');
 });
 
 if (!reduceMotion.matches && 'IntersectionObserver' in window) {
