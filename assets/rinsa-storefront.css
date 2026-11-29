@@ -171,8 +171,7 @@ h3 { font-size: clamp(1.24rem, 1.8vw, 1.7rem); }
 .nav__shop:hover { background: #783054; }
 .hero__inner { width: 100%; min-height: 100vh; min-height: 100dvh; grid-template: 1fr auto / 100%; gap: 12px; padding: 106px 0 clamp(24px, 4vh, 50px); }
 .stage { --device-height: clamp(220px, 55svh, 635px); grid-area: auto; width: 100%; min-height: calc(var(--device-height) + 42px); height: 100%; }
-.hero__title { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; }
-.hero__title img { width: min(57vw, 870px); height: auto; filter: brightness(0) invert(1) drop-shadow(0 2px 8px #70476025); }
+.hero__title { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding-left: .12em; color: white; font: 500 min(14.2vw, 215px)/1 var(--heading); letter-spacing: .12em; text-shadow: 0 2px 8px #70476025; }
 .stage__ground { width: min(70%, 790px); }
 .hero .actions { z-index: 2; justify-content: center; padding-inline: 10px; }
 @media (max-width: 700px) {
@@ -182,7 +181,7 @@ h3 { font-size: clamp(1.24rem, 1.8vw, 1.7rem); }
   .nav__shop { padding: .42rem .69rem; }
   .hero__inner { padding-top: 94px; padding-bottom: max(26px, env(safe-area-inset-bottom)); }
   .stage { --device-height: min(49svh, 65vw, 390px); }
-  .hero__title img { width: 89vw; }
+  .hero__title { font-size: 22vw; }
 }
 @media (max-height: 480px) and (min-width: 701px) {
   .hero__inner { padding-top: 78px; padding-bottom: 10px; gap: 2px; }
