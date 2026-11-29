@@ -1,65 +1,151 @@
 <!doctype html>
 <html lang="pl">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Pytania o myjkę RINSA, sposób użycia i zamówienia.">
-    <meta name="theme-color" content="#fff0f5">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Pytania o myjkę RINSA, sposób użycia i zamówienia."
+    />
+    <meta name="theme-color" content="#f4e6e2" />
     <title>RINSA — elektryczna myjka do pędzli</title>
-    <link rel="icon" type="image/png" href="assets/rinsa-favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;650;700&amp;display=swap">
-    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=studio">
+    <link rel="icon" type="image/png" href="assets/rinsa-favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=rose-premium" />
     <script src="assets/rinsa-storefront.js?v=pages" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Przejdź do treści</a>
     <header class="header">
-      <div class="promo">Darmowa dostawa zamówień RINSA</div>
+      <div class="promo">
+        Mały rytuał. Piękna codzienność.
+        <span aria-hidden="true">·</span> Darmowa dostawa RINSA
+      </div>
       <div class="header__inner wrap">
-        <a href="#top" class="brand" aria-label="RINSA — strona główna">
-          <img src="assets/rinsa-logo-czarne.png" alt="RINSA" width="396" height="91">
+        <a href="index.html" class="brand" aria-label="RINSA — strona główna">
+          <img
+            src="assets/rinsa-logo-czarne.png"
+            alt="RINSA"
+            width="396"
+            height="91"
+          />
         </a>
         <nav aria-label="Menu główne" class="nav">
-          <a href="index.html">Home</a>
-          <a class="nav__shop" href="produkt.html">Produkty</a>
+          <a href="index.html">Strona główna</a>
+          <a class="nav__shop" href="produkt.html">Myjka RINSA</a>
           <a href="kontakt.html" aria-current="page">Kontakt</a>
         </nav>
-        <button class="cart-toggle" type="button" aria-label="Otwórz koszyk" aria-controls="purchase" data-cart-open>Koszyk <span data-cart-count>0</span></button>
+        <button
+          class="cart-toggle"
+          type="button"
+          aria-label="Otwórz koszyk"
+          aria-controls="purchase"
+          data-cart-open
+        >
+          <svg
+            class="bag-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.3"
+            aria-hidden="true"
+          >
+            <path d="M5 8h14l1 13H4L5 8Z" />
+            <path d="M8 9V6a4 4 0 0 1 8 0v3" /></svg
+          >Koszyk <span data-cart-count>0</span>
+        </button>
       </div>
     </header>
 
     <main id="main" class="subpage">
-      <nav class="breadcrumb wrap" aria-label="Ścieżka nawigacji"><a href="index.html">Home</a><span aria-current="page">Kontakt</span></nav>
+      <nav class="breadcrumb wrap" aria-label="Ścieżka nawigacji">
+        <a href="index.html">Strona główna</a
+        ><span aria-current="page">Kontakt</span>
+      </nav>
       <section class="contact" id="kontakt" aria-labelledby="contact-title">
         <div class="contact__inner wrap" data-reveal>
           <div>
             <h1 id="contact-title">Jak możemy pomóc?</h1>
-            <p>Chcesz dobrać myjkę do swoich pędzli albo zapytać o dostawę? Wybierz temat i wpisz swoje pytanie.</p>
-            <a class="contact__faq" href="#pytania">Zobacz najczęstsze pytania</a>
+            <p>
+              Chcesz dobrać myjkę do swoich pędzli albo zapytać o dostawę?
+              Wybierz temat i wpisz swoje pytanie.
+            </p>
+            <a class="contact__faq" href="#pytania"
+              >Zobacz najczęstsze pytania</a
+            >
           </div>
           <form id="contact-form">
             <h2 class="contact__form-title">Napisz do RINSA</h2>
-            <label for="contact-topic">Temat</label><select id="contact-topic"><option>Pytanie o produkt</option><option>Obsługa urządzenia</option><option>Zamówienie</option><option>Inna sprawa</option></select>
+            <label for="contact-topic">Temat</label
+            ><select id="contact-topic">
+              <option>Pytanie o produkt</option>
+              <option>Obsługa urządzenia</option>
+              <option>Zamówienie</option>
+              <option>Inna sprawa</option>
+            </select>
             <label for="rinsa-email">Adres e-mail</label>
-            <input id="rinsa-email" type="email" autocomplete="email" required>
+            <input
+              id="rinsa-email"
+              type="email"
+              autocomplete="email"
+              required
+            />
             <label for="rinsa-message">Wiadomość</label>
             <textarea id="rinsa-message" rows="3" required></textarea>
-            <button class="button button--solid" type="submit">Wyślij wiadomość</button>
-            <p class="contact__status">Formularz w wersji demonstracyjnej. Wysyłka będzie dostępna po uruchomieniu sklepu.</p>
+            <button class="button button--solid" type="submit">
+              Wyślij wiadomość
+            </button>
+            <p class="contact__status">
+              Formularz w wersji demonstracyjnej. Wysyłka będzie dostępna po
+              uruchomieniu sklepu.
+            </p>
             <p class="form-status" id="form-status" role="status" hidden></p>
           </form>
         </div>
       </section>
       <section class="faq" id="pytania" aria-labelledby="faq-title">
         <div class="faq__inner wrap">
-          <div><h2 id="faq-title">Najczęstsze pytania</h2><p>Masz inne pytanie? <a href="#kontakt">Skorzystaj z formularza</a>.</p></div>
+          <div>
+            <p class="eyebrow">DOBRZE WIEDZIEĆ</p>
+            <h2 id="faq-title">Najczęstsze pytania</h2>
+            <p>
+              Masz inne pytanie? <a href="#kontakt">Skorzystaj z formularza</a>.
+            </p>
+          </div>
           <div class="faq__items">
-            <details><summary>Do jakich pędzli pasuje myjka?</summary><p>Pokrywa ma otwory o różnych rozmiarach. Wybierz otwór, który stabilnie utrzymuje trzonek, i ustaw pędzel włosiem w dół.</p></details>
-            <details><summary>Jak używać RINSA?</summary><p>Przygotuj komorę według instrukcji, umieść pędzle w pokrywie i naciśnij przycisk. Po myciu odłóż pędzle do wyschnięcia.</p></details>
-            <details><summary>Ile kosztuje dostawa?</summary><p>Dostawa zamówienia RINSA jest darmowa. Cena jednej myjki to 89,99 USD brutto.</p></details>
-            <details><summary>Czy mogę już złożyć zamówienie?</summary><p>Koszyk pozwala sprawdzić cenę i ilość. Zamówienia i płatności uruchomimy po starcie sklepu.</p></details>
+            <details>
+              <summary>Do jakich pędzli pasuje myjka?</summary>
+              <p>
+                Pokrywa ma otwory o różnych rozmiarach. Wybierz otwór, który
+                stabilnie utrzymuje trzonek, i ustaw pędzel włosiem w dół.
+              </p>
+            </details>
+            <details>
+              <summary>Jak używać RINSA?</summary>
+              <p>
+                Przygotuj komorę według instrukcji, umieść pędzle w pokrywie i
+                naciśnij przycisk. Po myciu odłóż pędzle do wyschnięcia.
+              </p>
+            </details>
+            <details>
+              <summary>Ile kosztuje dostawa?</summary>
+              <p>
+                Dostawa zamówienia RINSA jest darmowa. Cena jednej myjki to
+                89,99 USD brutto.
+              </p>
+            </details>
+            <details>
+              <summary>Czy mogę już złożyć zamówienie?</summary>
+              <p>
+                Koszyk pozwala sprawdzić cenę i ilość. Zamówienia i płatności
+                uruchomimy po starcie sklepu.
+              </p>
+            </details>
           </div>
         </div>
       </section>
@@ -68,42 +154,105 @@
     <footer class="footer">
       <div class="wrap footer__inner">
         <a href="#top" class="brand" aria-label="RINSA — na górę">
-          <img src="assets/rinsa-logo-czarne.png" alt="RINSA" width="396" height="91">
+          <img
+            src="assets/rinsa-logo-czarne.png"
+            alt="RINSA"
+            width="396"
+            height="91"
+          />
         </a>
-        <div><h3>Odkryj RINSA</h3><nav class="footer__nav" aria-label="Menu w stopce">
-          <a href="produkt.html">Produkt</a>
-          <a href="index.html#jak-dziala">Jak działa</a>
-          <a href="index.html#opinie">Opinie</a>
-        </nav></div>
-        <div><h3>Obsługa klienta</h3><nav class="footer__nav" aria-label="Pomoc"><a href="kontakt.html">Napisz do nas</a><a href="kontakt.html#pytania">Pytania i odpowiedzi</a><a href="#top">Wróć na górę</a></nav></div>
-        <small>© 2026 RINSA</small>
+        <div>
+          <h3>Odkryj RINSA</h3>
+          <nav class="footer__nav" aria-label="Menu w stopce">
+            <a href="produkt.html">Produkt</a>
+            <a href="index.html#jak-dziala">Jak działa</a>
+            <a href="index.html#opinie">Poznaj RINSA</a>
+          </nav>
+        </div>
+        <div>
+          <h3>Obsługa klienta</h3>
+          <nav class="footer__nav" aria-label="Pomoc">
+            <a href="kontakt.html">Napisz do nas</a
+            ><a href="kontakt.html#pytania">Pytania i odpowiedzi</a
+            ><a href="#top">Wróć na górę</a>
+          </nav>
+        </div>
+        <small
+          >© 2026 RINSA <span>Mały rytuał. Piękna codzienność.</span></small
+        >
       </div>
     </footer>
 
-    <dialog class="purchase cart" id="purchase" aria-labelledby="purchase-title">
+    <dialog
+      class="purchase cart"
+      id="purchase"
+      aria-labelledby="purchase-title"
+    >
       <div class="cart__header">
         <h2 id="purchase-title">Twój koszyk</h2>
-        <form method="dialog"><button class="cart__close" type="submit" aria-label="Zamknij koszyk">×</button></form>
+        <form method="dialog">
+          <button class="cart__close" type="submit" aria-label="Zamknij koszyk">
+            ×
+          </button>
+        </form>
       </div>
       <div class="cart__empty" data-cart-empty>
         <p>Twój koszyk jest pusty.</p>
-        <a class="button button--solid" href="produkt.html" data-cart-browse>Zobacz produkt</a>
+        <a class="button button--solid" href="produkt.html" data-cart-browse
+          >Zobacz produkt</a
+        >
       </div>
       <div class="cart__filled" data-cart-filled hidden>
         <div class="cart__item">
-          <img src="assets/rinsa-rose-front.webp" alt="" width="96" height="96">
-          <div><h3>Myjka RINSA</h3><p>Perłowa biel · 89,99 USD / szt.</p>
+          <img
+            src="assets/rinsa-rose-front.webp"
+            alt=""
+            width="96"
+            height="96"
+          />
+          <div>
+            <h3>Myjka RINSA</h3>
+            <p>Perłowa biel · 89,99 USD / szt.</p>
             <div class="cart__quantity" role="group" aria-label="Ilość">
-              <button type="button" data-cart-step="-1" aria-label="Zmniejsz ilość">−</button>
-              <output data-cart-quantity aria-live="polite" tabindex="-1">1</output>
-              <button type="button" data-cart-step="1" aria-label="Zwiększ ilość">+</button>
+              <button
+                type="button"
+                data-cart-step="-1"
+                aria-label="Zmniejsz ilość"
+              >
+                −
+              </button>
+              <output data-cart-quantity aria-live="polite" tabindex="-1"
+                >1</output
+              >
+              <button
+                type="button"
+                data-cart-step="1"
+                aria-label="Zwiększ ilość"
+              >
+                +
+              </button>
             </div>
-            <button class="cart__remove" type="button" data-cart-remove>Usuń</button>
+            <button class="cart__remove" type="button" data-cart-remove>
+              Usuń
+            </button>
           </div>
         </div>
-        <dl class="cart__sums"><div><dt>Dostawa</dt><dd>Darmowa</dd></div><div><dt>Razem brutto</dt><dd data-cart-total aria-live="polite">89,99 USD</dd></div></dl>
-        <p class="cart__note">Płatności będą dostępne po uruchomieniu sklepu.</p>
-        <a class="button button--solid" href="produkt.html" data-cart-browse>Wróć do produktu</a>
+        <dl class="cart__sums">
+          <div>
+            <dt>Dostawa</dt>
+            <dd>Darmowa</dd>
+          </div>
+          <div>
+            <dt>Razem brutto</dt>
+            <dd data-cart-total aria-live="polite">89,99 USD</dd>
+          </div>
+        </dl>
+        <p class="cart__note">
+          Płatności będą dostępne po uruchomieniu sklepu.
+        </p>
+        <a class="button button--solid" href="produkt.html" data-cart-browse
+          >Wróć do produktu</a
+        >
       </div>
     </dialog>
   </body>
