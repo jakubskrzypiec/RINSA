@@ -61,3 +61,14 @@ if (!reduceMotion.matches && 'IntersectionObserver' in window) {
     reveal.observe(target);
   }
 }
+
+const diagram = document.querySelector('.how__diagram');
+const captions = {lid:'Pokrywa utrzymuje trzonki pędzli na miejscu.', chamber:'Przez przydymioną komorę możesz obserwować mycie włosia.', power:'W podstawie znajduje się przycisk uruchamiający mycie.'};
+const partButtons = document.querySelectorAll('.part-controls button');
+for (const button of partButtons) {
+  button.addEventListener('click', () => {
+    diagram.dataset.part = button.dataset.part;
+    document.querySelector('#part-caption').textContent = captions[button.dataset.part];
+    for (const item of partButtons) item.setAttribute('aria-pressed', String(item === button));
+  });
+}

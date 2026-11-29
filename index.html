@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#fff0f5">
     <title>RINSA — elektryczna myjka do pędzli</title>
     <link rel="icon" type="image/png" href="assets/rinsa-favicon.png">
-    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=live-type">
-    <script src="assets/rinsa-storefront.js?v=studio-2" defer></script>
+    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=atelier">
+    <script src="assets/rinsa-storefront.js?v=product-card" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -20,48 +20,50 @@
         </a>
         <nav aria-label="Menu główne" class="nav">
           <a href="#top" aria-current="page">Home</a>
-          <a class="nav__shop" href="#produkt">Shop Now <span aria-hidden="true">↗</span></a>
+          <a class="nav__shop" href="#produkt">Produkty</a>
           <a href="#kontakt">Kontakt</a>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__inner wrap">
-          <div class="stage">
-            <h1 class="hero__title" id="hero-title">RINSA</h1>
-            <div class="stage__ground" aria-hidden="true"></div>
-            <div class="stage__shadow" aria-hidden="true"></div>
-            <div class="stage__entry">
-              <div class="stage__object">
-                <img class="stage__product" src="assets/rinsa-device.webp" alt="Biała myjka RINSA z przydymioną komorą i obręczą w kolorze różowego złota" width="640" height="800" fetchpriority="high">
-              </div>
+      <section class="campaign" aria-labelledby="hero-title">
+        <picture class="campaign__picture">
+          <source media="(max-width: 700px)" srcset="assets/rinsa-campaign-mobile.webp">
+          <img src="assets/rinsa-campaign.webp" alt="Myjka RINSA z pędzlami na różowym podeście, obok tafli błękitnego szkła" width="1920" height="900" fetchpriority="high">
+        </picture>
+        <div class="campaign__inner wrap">
+          <div class="campaign__copy">
+            <p class="campaign__label">Elektryczna myjka do pędzli</p>
+            <h1 id="hero-title">Po makijażu<br>czas na <em>RINSA.</em></h1>
+            <p class="campaign__intro">Włóż pędzle do myjki i uruchom ją jednym przyciskiem. Przez przezroczystą komorę zobaczysz, jak z włosia wypłukują się podkład, puder i róż.</p>
+            <div class="campaign__actions">
+              <button type="button" class="button button--solid" data-purchase>Kup teraz</button>
+              <a class="button button--outline" href="#produkt">Zobacz produkt</a>
             </div>
           </div>
-          <div class="actions">
-              <button class="button button--solid" type="button" data-purchase>Kup teraz <span aria-hidden="true">↗</span></button>
-              <a class="button button--outline" href="#produkt">Zobacz produkt <span aria-hidden="true">↓</span></a>
-            </div>
         </div>
       </section>
 
       <section class="product" id="produkt" aria-labelledby="product-title">
+        <nav class="category-menu wrap" aria-label="Menu produktu"><a href="#produkt">Myjka do pędzli</a><a href="#jak-dziala">Jak działa</a><a href="#opinie">Opinie</a></nav>
         <div class="product__inner wrap" data-reveal>
           <div class="gallery" aria-label="Galeria myjki RINSA">
             <div class="gallery__main">
-              <img id="gallery-image" src="assets/rinsa-device.webp" alt="Myjka RINSA bez pędzli" width="640" height="800" loading="lazy">
+              <img id="gallery-image" data-photo src="assets/rinsa-studio.webp" alt="Myjka RINSA bez pędzli" width="640" height="800" loading="lazy">
             </div>
             <div class="gallery__controls" role="group" aria-label="Ujęcia produktu">
-              <button class="thumbnail" type="button" aria-label="Myjka RINSA" aria-pressed="true" aria-controls="gallery-image" data-alt="Myjka RINSA bez pędzli"><img src="assets/rinsa-device.webp" width="64" height="64" alt="" loading="lazy"></button>
-              <button class="thumbnail" type="button" aria-label="Myjka z bliska" aria-pressed="false" aria-controls="gallery-image" data-photo data-alt="Myjka z bliska, widok pokrywy i przydymionej komory"><img src="assets/rinsa-gallery-detail.webp" width="64" height="64" alt="" loading="lazy"></button>
+              <button class="thumbnail" type="button" aria-label="Myjka RINSA" aria-pressed="true" aria-controls="gallery-image" data-photo data-alt="Myjka RINSA bez pędzli"><img src="assets/rinsa-studio.webp" width="64" height="64" alt="" loading="lazy"></button>
+              <button class="thumbnail" type="button" aria-label="Myjka z bliska" aria-pressed="false" aria-controls="gallery-image" data-photo data-alt="Myjka z bliska, widok pokrywy i przydymionej komory"><img src="assets/rinsa-macro.webp" width="64" height="64" alt="" loading="lazy"></button>
               <button class="thumbnail" type="button" aria-label="Pędzle w myjce" aria-pressed="false" aria-controls="gallery-image" data-alt="Pędzle osadzone w pokrywie myjki podczas czyszczenia"><img src="assets/rinsa-product.webp" width="64" height="64" alt="" loading="lazy"></button>
             </div>
           </div>
           <div class="product__copy">
             <h2 id="product-title">Myjka do pędzli RINSA</h2>
+            <p class="price">89,99 USD <small>brutto</small></p>
             <p>Akumulatorowa myjka do regularnego czyszczenia pędzli do makijażu. Pokrywa utrzymuje pędzle na miejscu, a przez przydymioną komorę możesz obserwować mycie.</p>
-            <button class="button button--solid" type="button" data-purchase>Kup teraz <span aria-hidden="true">↗</span></button>
+            <dl class="specs"><div><dt>Kolor</dt><dd>Perłowa biel</dd></div><div><dt>Zasilanie</dt><dd>Akumulatorowe</dd></div></dl>
+            <button class="button button--solid" type="button" data-purchase>Kup teraz</button>
           </div>
         </div>
       </section>
@@ -73,17 +75,20 @@
             <p>Pędzle zbierają resztki kosmetyków przy każdym makijażu. RINSA ułatwia ich regularne mycie i pozwala obserwować, co wypłukuje się z włosia.</p>
           </div>
           <div class="how__grid">
-            <figure class="how__diagram" aria-label="Pokrywa, komora i włącznik myjki RINSA">
-              <img src="assets/rinsa-device.webp" alt="Widok myjki RINSA od przodu" width="640" height="800" loading="lazy">
-              <span class="callout callout--lid" aria-hidden="true">Pokrywa</span>
-              <span class="callout callout--chamber" aria-hidden="true">Komora</span>
-              <span class="callout callout--power" aria-hidden="true">Włącznik</span>
+            <figure class="how__diagram" data-part="lid" aria-label="Warstwowy widok myjki">
+              <div class="exploded" aria-hidden="true">
+                <img class="slice slice--lid" src="assets/rinsa-device.webp" alt="" width="640" height="800" loading="lazy">
+                <img class="slice slice--chamber" src="assets/rinsa-device.webp" alt="" width="640" height="800" loading="lazy">
+                <img class="slice slice--power" src="assets/rinsa-device.webp" alt="" width="640" height="800" loading="lazy">
+              </div>
+              <figcaption id="part-caption" aria-live="polite">Pokrywa utrzymuje trzonki pędzli na miejscu.</figcaption>
             </figure>
+            <div><div class="part-controls" role="group" aria-label="Poznaj element myjki"><button type="button" data-part="lid" aria-pressed="true" aria-controls="part-caption">Pokrywa</button><button type="button" data-part="chamber" aria-pressed="false" aria-controls="part-caption">Komora</button><button type="button" data-part="power" aria-pressed="false" aria-controls="part-caption">Podstawa</button></div>
             <ol class="steps">
               <li><h3>Przygotuj komorę</h3><p>Napełnij ją zgodnie z instrukcją, do oznaczenia MAX.</p></li>
               <li><h3>Umieść pędzle w pokrywie</h3><p>Dobierz otwory do grubości trzonków i skieruj włosie w dół.</p></li>
               <li><h3>Uruchom mycie</h3><p>Wciśnij włącznik, a po czyszczeniu wyjmij pędzle i odłóż je do wyschnięcia.</p></li>
-            </ol>
+            </ol></div>
           </div>
         </div>
       </section>
@@ -91,7 +96,14 @@
       <section class="reviews" id="opinie" aria-labelledby="reviews-title">
         <div class="reviews__inner wrap" data-reveal>
           <h2 id="reviews-title">Opinie klientów</h2>
-          <p>Opinie pojawią się po pierwszych zamówieniach.</p>
+          <p>Przykładowe opinie do podglądu projektu. Prawdziwe recenzje pojawią się po premierze.</p>
+          <div class="review-grid">
+            <figure class="review-card"><blockquote>„Najczęściej używam pędzla do podkładu. Właśnie jego chciałabym móc szybko opłukać po makijażu.”</blockquote><figcaption><span>M</span>Marta · przykład</figcaption></figure>
+            <figure class="review-card"><blockquote>„Podoba mi się, że przez ścianki widać, co wypłukuje się z włosia.”</blockquote><figcaption><span>O</span>Ola · przykład</figcaption></figure>
+            <figure class="review-card"><blockquote>„Pokrywa to dla mnie najciekawszy detal. Każdy pędzel ma swoje miejsce.”</blockquote><figcaption><span>K</span>Kasia · przykład</figcaption></figure>
+            <figure class="review-card"><blockquote>„Wybrałabym białą wersję. Dobrze pasowałaby do mojej małej toaletki.”</blockquote><figcaption><span>J</span>Julia · przykład</figcaption></figure>
+            <figure class="review-card"><blockquote>„Lubię proste akcesoria. Tutaj najbardziej przekonuje mnie jeden przycisk.”</blockquote><figcaption><span>L</span>Lena · przykład</figcaption></figure>
+          </div>
         </div>
       </section>
 
@@ -99,9 +111,12 @@
         <div class="contact__inner wrap" data-reveal>
           <div>
             <h2 id="contact-title">Kontakt</h2>
-            <p>Masz pytanie o RINSA?</p>
+            <p>Zapytaj o myjkę, sposób użycia lub swoje zamówienie. Wybierz temat, żeby ułatwić nam odpowiedź.</p>
+            <details><summary>Gdzie zobaczę szczegóły produktu?</summary><p>Zdjęcia, cenę i wariant znajdziesz na <a href="#produkt">karcie produktu</a>.</p></details>
+            <details><summary>Jak przygotować pędzle do mycia?</summary><p>Zobacz <a href="#jak-dziala">trzy kroki mycia</a> i poznaj elementy urządzenia.</p></details>
           </div>
           <form id="contact-form">
+            <label for="contact-topic">Temat</label><select id="contact-topic"><option>Pytanie o produkt</option><option>Obsługa urządzenia</option><option>Zamówienie</option><option>Inna sprawa</option></select>
             <label for="rinsa-email">Adres e-mail</label>
             <input id="rinsa-email" type="email" autocomplete="email" required>
             <label for="rinsa-message">Wiadomość</label>
@@ -118,18 +133,19 @@
         <a href="#top" class="brand" aria-label="RINSA — na górę">
           <img src="assets/rinsa-logo-czarne.png" alt="RINSA" width="396" height="91">
         </a>
-        <nav class="footer__nav" aria-label="Menu w stopce">
+        <div><h3>Odkryj RINSA</h3><nav class="footer__nav" aria-label="Menu w stopce">
           <a href="#produkt">Produkt</a>
           <a href="#jak-dziala">Jak działa</a>
           <a href="#opinie">Opinie</a>
-          <a href="#kontakt">Kontakt</a>
-        </nav>
+        </nav></div>
+        <div><h3>Obsługa klienta</h3><nav class="footer__nav" aria-label="Pomoc"><a href="#kontakt">Napisz do nas</a><a href="#kontakt">Pytania i odpowiedzi</a><a href="#top">Wróć na górę</a></nav></div>
         <small>© 2026 RINSA</small>
       </div>
     </footer>
 
     <dialog class="purchase" id="purchase" aria-labelledby="purchase-title">
       <h2 id="purchase-title">Myjka RINSA</h2>
+      <p class="price">89,99 USD <small>brutto</small></p>
       <p>Zakup będzie dostępny po uruchomieniu sklepu.</p>
       <form method="dialog"><button class="button button--solid">Zamknij</button></form>
     </dialog>
