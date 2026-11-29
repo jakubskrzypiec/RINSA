@@ -331,3 +331,88 @@ html { scroll-padding-top: 122px; }
   .campaign__actions .button { min-width: 0; min-height: 49px; padding-inline: 1rem; }
 }
 @media(min-width:701px) and (max-width:760px) { .campaign { margin-top: 93px; } }
+
+.cart-toggle {
+  position: absolute;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .44rem;
+  min-height: 40px;
+  padding: .35rem .45rem .35rem .75rem;
+  color: var(--ink);
+  background: #fff5f8;
+  border: 1px solid #e9c2ce;
+  border-radius: 999px;
+  font-size: .83rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cart-toggle span { min-width: 1.55rem; padding: .12rem .25rem; border-radius: 999px; background: #c0eafb; text-align: center; }
+.cart-toggle:hover { background: #fbdce7; }
+.product { background: #fff9fa; }
+.product__inner { border-radius: 1.35rem; background: #fff; }
+.gallery__main { height: auto; aspect-ratio: 1; background: #f3d2dc; border-radius: 1rem; }
+.gallery__controls { display: grid; grid-template-columns: repeat(3, 1fr); }
+.thumbnail { width: 100%; height: auto; aspect-ratio: 1.43; overflow: hidden; }
+.thumbnail img { min-height: 0; object-fit: cover; }
+.product__pricing { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.product__pricing > span { padding: .34rem .65rem; border-radius: 999px; background: #e2f5ff; color: #23465c; font-size: .83rem; font-weight: 650; }
+.product__add, .ritual .button { justify-content: center; padding-inline: 1.45rem; }
+.ritual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  margin-block: clamp(2.5rem,6vw,6rem);
+  border-radius: 1.35rem;
+  background: #f7d9e3;
+}
+.ritual img { width: 100%; height: 100%; min-height: 315px; object-fit: cover; }
+.ritual__copy { align-self: center; padding: clamp(1.6rem,5vw,5rem); }
+.ritual h2 { font-size: clamp(2rem,4.2vw,4.15rem); }
+.ritual p { max-width: 28rem; margin: 1rem 0 1.4rem; color: var(--muted); }
+.how { background: #fff5f8; }
+.reviews { background: #f6e0e7; }
+.cart {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 435px);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: clamp(1.15rem,4vw,2rem);
+  overflow-y: auto;
+  border-radius: 0;
+  border: 0;
+  background: #fff9fb;
+}
+.cart[open] { animation: cart-enter .32s var(--ease) both; }
+@keyframes cart-enter { from { transform: translateX(100%); } }
+@media(prefers-reduced-motion:reduce) { .cart[open] { animation: none; } }
+body:has(.cart[open]) { overflow: hidden; }
+.cart__header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.cart__close, .cart__quantity button { min-width: 38px; min-height: 38px; border-radius: 999px; border: 1px solid #ddb8c6; color: var(--ink); background: #fff; cursor: pointer; }
+.cart__quantity button:disabled { opacity: .5; cursor: default; }
+.cart__item { display: grid; gap: 1rem; grid-template-columns: 96px 1fr; align-items: start; padding: 1.35rem 0; }
+.cart__item img { border-radius: .75rem; object-fit: cover; }
+.cart__item h3 { font-size: 1.15rem; }
+.cart__item p, .cart__note { font-size: .9rem; color: var(--muted); }
+.cart__quantity { display: flex; align-items: center; gap: .65rem; }
+.cart__quantity output { min-width: 2ch; text-align: center; }
+.cart__remove { margin-top: .35rem; padding: .35rem .25rem; text-decoration: underline; color: var(--plum); background: none; border: 0; cursor: pointer; }
+.cart__sums { padding-block: 1rem; border-block: 1px solid var(--line); }
+.cart__sums div { display: flex; justify-content: space-between; gap: .65rem; }
+.cart__sums dd { margin: 0; font-weight: 700; }
+.cart .button { justify-content: center; padding-inline: 1.2rem; }
+@media(max-width:760px) {
+  .header__inner { justify-content: center; }
+  .ritual { grid-template-columns: 1fr; }
+  .ritual img { min-height: 0; aspect-ratio: 1.3; }
+}
+@media(max-width:560px) {
+  .header__inner { min-height: 94px; align-items: flex-end; padding-bottom: .35rem; }
+  .header__inner .brand { top: .85rem; }
+  .cart-toggle { top: .26rem; }
+  .campaign { margin-top: 127px; }
+}

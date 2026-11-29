@@ -3,9 +3,72 @@ const contactForm = document.querySelector('#contact-form');
 const formStatus = document.querySelector('#form-status');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-for (const button of document.querySelectorAll('[data-purchase]')) {
-  button.addEventListener('click', () => purchase.showModal());
+const cartKey = 'rinsa-cart-quantity';
+const maxQuantity = 99;
+const unitPriceCents = 8999;
+const priceFormat = new Intl.NumberFormat('pl-PL', {
+  style: 'currency', currency: 'USD', currencyDisplay: 'code'
+});
+const cartCount = document.querySelector('[data-cart-count]');
+const cartQuantity = document.querySelector('[data-cart-quantity]');
+const cartTotal = document.querySelector('[data-cart-total]');
+const emptyCart = document.querySelector('[data-cart-empty]');
+const filledCart = document.querySelector('[data-cart-filled]');
+const addQuantity = document.querySelector('[data-cart-step="1"]');
+let quantity = 0;
+try {
+  const storedQuantity = Number(localStorage.getItem(cartKey));
+  if (Number.isInteger(storedQuantity)) quantity = Math.max(0, Math.min(maxQuantity, storedQuantity));
+} catch {
+  // The cart can still work in memory.
 }
+
+function renderCart() {
+  cartCount.textContent = quantity;
+  cartQuantity.textContent = quantity;
+  cartTotal.textContent = priceFormat.format(unitPriceCents * quantity / 100);
+  emptyCart.hidden = quantity > 0;
+  filledCart.hidden = quantity === 0;
+  addQuantity.disabled = quantity === maxQuantity;
+}
+
+function setQuantity(nextQuantity) {
+  quantity = Math.max(0, Math.min(maxQuantity, nextQuantity));
+  try {
+    localStorage.setItem(cartKey, String(quantity));
+  } catch {
+    // Keep the current quantity for this visit.
+  }
+  renderCart();
+}
+
+for (const button of document.querySelectorAll('[data-purchase]')) {
+  button.addEventListener('click', () => {
+    setQuantity(quantity + 1);
+    purchase.showModal();
+  });
+}
+document.querySelector('[data-cart-open]').addEventListener('click', () => purchase.showModal());
+for (const button of document.querySelectorAll('[data-cart-step]')) {
+  button.addEventListener('click', () => {
+    setQuantity(quantity + Number(button.dataset.cartStep));
+    if (quantity === 0) emptyCart.querySelector('a').focus();
+    else if (addQuantity.disabled) cartQuantity.focus();
+  });
+}
+document.querySelector('[data-cart-remove]').addEventListener('click', () => {
+  setQuantity(0);
+  emptyCart.querySelector('a').focus();
+});
+for (const link of document.querySelectorAll('[data-cart-browse]')) {
+  link.addEventListener('click', () => purchase.close());
+}
+purchase.addEventListener('click', event => {
+  if (event.target !== purchase) return;
+  const bounds = purchase.getBoundingClientRect();
+  if (event.clientX < bounds.left) purchase.close();
+});
+renderCart();
 
 contactForm.addEventListener('submit', event => {
   event.preventDefault();
