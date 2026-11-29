@@ -16,7 +16,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
     />
-    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=refined-pln" />
+    <link
+      rel="stylesheet"
+      href="assets/rinsa-storefront.css?v=gallery-complete"
+    />
     <script src="assets/rinsa-storefront.js?v=gallery-pln" defer></script>
   </head>
   <body id="top">
@@ -82,10 +85,10 @@
               <img
                 id="gallery-image"
                 data-photo
-                src="assets/rinsa-bathroom.webp"
-                alt="Myjka RINSA z pędzlami przy umywalce"
-                width="1122"
-                height="1402"
+                src="assets/rinsa-rose-front.webp"
+                alt="Myjka RINSA na różowym tle"
+                width="700"
+                height="700"
                 fetchpriority="high"
               /><span class="gallery__zoom-label" aria-hidden="true"
                 >Powiększ zdjęcie <span>+</span></span
@@ -99,8 +102,59 @@
               <button
                 class="thumbnail"
                 type="button"
-                aria-label="Myjka w łazience"
+                aria-label="Myjka RINSA"
                 aria-pressed="true"
+                aria-controls="gallery-image"
+                data-photo
+                data-gallery-src="assets/rinsa-rose-front.webp"
+                data-alt="Myjka RINSA na różowym tle"
+              >
+                <img
+                  src="assets/rinsa-rose-front.webp"
+                  width="90"
+                  height="90"
+                  alt=""
+                  loading="lazy"
+                /></button
+              ><button
+                class="thumbnail"
+                type="button"
+                aria-label="Myjka z bliska"
+                aria-pressed="false"
+                aria-controls="gallery-image"
+                data-photo
+                data-gallery-src="assets/rinsa-rose-detail.webp"
+                data-alt="Zbliżenie na pokrywę myjki RINSA"
+              >
+                <img
+                  src="assets/rinsa-rose-detail.webp"
+                  width="90"
+                  height="90"
+                  alt=""
+                  loading="lazy"
+                /></button
+              ><button
+                class="thumbnail"
+                type="button"
+                aria-label="Myjka z pędzlami obok"
+                aria-pressed="false"
+                aria-controls="gallery-image"
+                data-photo
+                data-gallery-src="assets/rinsa-rose-ritual.webp"
+                data-alt="Myjka RINSA i pędzle na różowym podeście"
+              >
+                <img
+                  src="assets/rinsa-rose-ritual.webp"
+                  width="90"
+                  height="90"
+                  alt=""
+                  loading="lazy"
+                /></button
+              ><button
+                class="thumbnail"
+                type="button"
+                aria-label="Myjka w łazience"
+                aria-pressed="false"
                 aria-controls="gallery-image"
                 data-photo
                 data-gallery-src="assets/rinsa-bathroom.webp"
@@ -108,8 +162,8 @@
               >
                 <img
                   src="assets/rinsa-bathroom-thumb.webp"
-                  width="180"
-                  height="225"
+                  width="90"
+                  height="90"
                   alt=""
                   loading="lazy"
                 /></button
@@ -125,8 +179,8 @@
               >
                 <img
                   src="assets/rinsa-lid-thumb.webp"
-                  width="180"
-                  height="225"
+                  width="90"
+                  height="90"
                   alt=""
                   loading="lazy"
                 /></button
@@ -142,8 +196,8 @@
               >
                 <img
                   src="assets/rinsa-in-use-thumb.webp"
-                  width="180"
-                  height="225"
+                  width="90"
+                  height="90"
                   alt=""
                   loading="lazy"
                 /></button
@@ -159,8 +213,8 @@
               >
                 <img
                   src="assets/rinsa-bristles-thumb.webp"
-                  width="180"
-                  height="225"
+                  width="90"
+                  height="90"
                   alt=""
                   loading="lazy"
                 />
@@ -175,20 +229,22 @@
               >
             </h1>
             <p class="product__name">Elektryczna myjka do pędzli RINSA</p>
-            <div class="product__pricing">
-              <p class="price">89,99 zł <small>brutto</small></p>
-              <span>Darmowa dostawa</span>
+            <div class="product__purchase">
+              <div class="product__pricing">
+                <p class="price">89,99 zł <small>brutto</small></p>
+                <span>Darmowa dostawa</span>
+              </div>
+              <p class="product__delivery">
+                Perłowa biel <span>·</span> Zasilanie akumulatorowe
+              </p>
+              <button
+                class="button button--solid product__add"
+                type="button"
+                data-purchase
+              >
+                Dodaj do koszyka
+              </button>
             </div>
-            <p class="product__delivery">
-              Perłowa biel <span>·</span> Zasilanie akumulatorowe
-            </p>
-            <button
-              class="button button--solid product__add"
-              type="button"
-              data-purchase
-            >
-              Dodaj do koszyka
-            </button>
             <p class="product__lead">
               Podkład, puder i róż zostają na włosiu po każdym makijażu. RINSA
               pomaga domyć pędzle i przygotować je do kolejnego użycia.
