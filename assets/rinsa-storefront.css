@@ -268,7 +268,7 @@ html { scroll-padding-top: 122px; }
 .campaign__picture { z-index: -2; }
 .campaign__picture img { object-fit: cover; object-position: 64% 52%; }
 .campaign::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#fff2e971,transparent 53%); }
-.campaign__inner { min-height: calc(100svh - 99px); display: flex; align-items: center; padding-block: clamp(50px,8vh,110px); }
+.campaign__inner { min-height: calc(100svh - 99px); display: flex; align-items: flex-end; padding-block: 2rem clamp(2rem,6vh,5rem); }
 .campaign__copy { width: min(47%, 620px); color: #20191d; text-align: left; }
 .campaign__label { margin: 0 0 1.15rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 700; font-size: .74rem; }
 .campaign h1 { margin: 0; font-size: clamp(2.05rem,4.45vw,5.9rem); }
@@ -300,7 +300,7 @@ html { scroll-padding-top: 122px; }
   z-index: -1;
   pointer-events: none;
   mix-blend-mode: screen;
-  background: linear-gradient(118deg, transparent 43%, #ffe2d21c 47%, #fffaf7c2 51%, #a8e8ff42 55%, transparent 60%) 100% 50% / 250% 100% no-repeat;
+  background: linear-gradient(118deg, transparent 43%, #ffe2d21c 47%, #fffaf7c2 51%, #ffc9a54d 55%, transparent 60%) 100% 50% / 250% 100% no-repeat;
   mask-image: radial-gradient(ellipse 62% 49% at 52% 74%, #000, transparent);
   animation: campaign-light 8s ease-in-out infinite;
 }
