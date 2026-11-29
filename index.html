@@ -7,19 +7,20 @@
     <meta name="theme-color" content="#fff0f5">
     <title>RINSA — elektryczna myjka do pędzli</title>
     <link rel="icon" type="image/png" href="assets/rinsa-favicon.png">
-    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=centered">
+    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=full-screen">
     <script src="assets/rinsa-storefront.js?v=studio-2" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Przejdź do treści</a>
     <header class="header">
+      <div class="promo">Promocja na premierę RINSA <span aria-hidden="true">✦</span> Szczegóły wkrótce</div>
       <div class="header__inner wrap">
         <a href="#top" class="brand" aria-label="RINSA — strona główna">
           <img src="assets/rinsa-logo-czarne.png" alt="RINSA" width="396" height="91">
         </a>
         <nav aria-label="Menu główne" class="nav">
           <a href="#top" aria-current="page">Home</a>
-          <a href="#produkt">Shop Now <span aria-hidden="true">↗</span></a>
+          <a class="nav__shop" href="#produkt">Shop Now <span aria-hidden="true">↗</span></a>
           <a href="#kontakt">Kontakt</a>
         </nav>
       </div>
@@ -28,16 +29,8 @@
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__inner wrap">
-          <div class="hero__copy">
-            <p class="eyebrow">Elektryczna myjka do pędzli</p>
-            <h1 id="hero-title">Czyste pędzle.<br><span>Prosty rytuał.</span></h1>
-            <p class="hero__description">Zmyj z pędzli resztki podkładu, pudru i różu. Włóż pędzle do myjki RINSA i uruchom czyszczenie przyciskiem.</p>
-            <div class="actions">
-              <button class="button button--solid" type="button" data-purchase>Kup teraz <span aria-hidden="true">↗</span></button>
-              <a class="button button--outline" href="#produkt">Zobacz produkt <span aria-hidden="true">↓</span></a>
-            </div>
-          </div>
           <div class="stage">
+            <h1 class="hero__title" id="hero-title"><span>Czyste</span> <span>pędzle.</span></h1>
             <div class="stage__ground" aria-hidden="true"></div>
             <div class="stage__shadow" aria-hidden="true"></div>
             <div class="stage__entry">
@@ -46,6 +39,10 @@
               </div>
             </div>
           </div>
+          <div class="actions">
+              <button class="button button--solid" type="button" data-purchase>Kup teraz <span aria-hidden="true">↗</span></button>
+              <a class="button button--outline" href="#produkt">Zobacz produkt <span aria-hidden="true">↓</span></a>
+            </div>
         </div>
       </section>
 
