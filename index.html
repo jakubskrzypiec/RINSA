@@ -14,10 +14,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
     />
-    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=rose-premium" />
-    <script src="assets/rinsa-storefront.js?v=pages" defer></script>
+    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=refined-pln" />
+    <script src="assets/rinsa-storefront.js?v=gallery-pln" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -63,12 +63,27 @@
     </header>
 
     <main id="main">
-      <section class="campaign" aria-labelledby="hero-title">
+      <section class="campaign campaign--original" aria-labelledby="hero-title">
+        <picture class="campaign__picture"
+          ><source
+            media="(max-width: 700px)"
+            srcset="assets/rinsa-campaign-mobile.webp"
+            width="906"
+            height="809" />
+          <img
+            src="assets/rinsa-campaign.webp"
+            alt="Myjka RINSA na malinowym podeście z pędzlami i błękitną wstążką"
+            width="1942"
+            height="809"
+            fetchpriority="high"
+        /></picture>
         <div class="campaign__inner wrap">
           <div class="campaign__copy">
             <p class="eyebrow">RINSA · BEAUTY ESSENTIALS</p>
             <h1 id="hero-title">
-              Piękny makijaż.<br /><em>Czysty początek.</em>
+              Piękny makijaż.<br /><span class="heading-accent"
+                >Czysty początek.</span
+              >
             </h1>
             <p class="campaign__intro">
               Zadbaj o pędzle tak, jak dbasz o siebie. Poznaj myjkę RINSA i
@@ -84,17 +99,6 @@
             <p class="campaign__note">
               Elektryczna myjka do pędzli · Perłowa biel
             </p>
-          </div>
-          <div class="campaign__visual">
-            <img
-              src="assets/rinsa-rose-ritual.webp"
-              alt="Perłowa myjka RINSA i pędzle na pudroworóżowym podeście"
-              width="700"
-              height="700"
-              fetchpriority="high"
-            /><span class="campaign__caption"
-              >A little care. A beautiful ritual.</span
-            >
           </div>
         </div>
       </section>
@@ -204,7 +208,7 @@
             <p class="eyebrow">POZNAJ RINSA</p>
             <h2 id="product-title">Myjka do pędzli RINSA</h2>
             <div class="product__pricing">
-              <p class="price">89,99 USD <small>brutto</small></p>
+              <p class="price">89,99 zł <small>brutto</small></p>
               <span>Darmowa dostawa</span>
             </div>
             <p>
@@ -316,7 +320,11 @@
       <section class="brand-story" id="opinie" aria-labelledby="story-title">
         <div class="wrap brand-story__inner">
           <p class="eyebrow">THE RINSA WAY</p>
-          <h2 id="story-title">Odrobina troski.<br /><em>Każdego dnia.</em></h2>
+          <h2 id="story-title">
+            Odrobina troski.<br /><span class="heading-accent"
+              >Każdego dnia.</span
+            >
+          </h2>
           <p>
             Ulubione pędzle towarzyszą Ci w codziennym makijażu. Daj im swoje
             miejsce w rytuale pielęgnacji — i przygotuj je na kolejny piękny
@@ -355,7 +363,7 @@
               <summary>Ile kosztuje dostawa?</summary>
               <p>
                 Dostawa zamówienia RINSA jest darmowa. Cena jednej myjki to
-                89,99 USD brutto.
+                89,99 zł brutto.
               </p>
             </details>
             <details>
@@ -469,7 +477,7 @@
           />
           <div>
             <h3>Myjka RINSA</h3>
-            <p>Perłowa biel · 89,99 USD / szt.</p>
+            <p>Perłowa biel · 89,99 zł / szt.</p>
             <div class="cart__quantity" role="group" aria-label="Ilość">
               <button
                 type="button"
@@ -501,7 +509,7 @@
           </div>
           <div>
             <dt>Razem brutto</dt>
-            <dd data-cart-total aria-live="polite">89,99 USD</dd>
+            <dd data-cart-total aria-live="polite">89,99 zł</dd>
           </div>
         </dl>
         <p class="cart__note">

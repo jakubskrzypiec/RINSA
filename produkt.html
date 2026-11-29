@@ -14,10 +14,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
     />
-    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=rose-premium" />
-    <script src="assets/rinsa-storefront.js?v=pages" defer></script>
+    <link rel="stylesheet" href="assets/rinsa-storefront.css?v=refined-pln" />
+    <script src="assets/rinsa-storefront.js?v=gallery-pln" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -71,18 +71,26 @@
       </nav>
       <section class="product" id="produkt" aria-labelledby="product-title">
         <div class="product__inner wrap product__inner--detail">
-          <div class="gallery" aria-label="Galeria myjki RINSA">
-            <div class="gallery__main">
+          <div class="gallery gallery--real" aria-label="Galeria myjki RINSA">
+            <button
+              class="gallery__main gallery__zoom"
+              type="button"
+              aria-label="Powiększ zdjęcie produktu"
+              aria-haspopup="dialog"
+              aria-controls="photo-viewer"
+            >
               <img
                 id="gallery-image"
                 data-photo
-                src="assets/rinsa-rose-front.webp"
-                alt="Myjka RINSA bez pędzli"
-                width="700"
-                height="700"
+                src="assets/rinsa-bathroom.webp"
+                alt="Myjka RINSA z pędzlami przy umywalce"
+                width="1122"
+                height="1402"
                 fetchpriority="high"
-              />
-            </div>
+              /><span class="gallery__zoom-label" aria-hidden="true"
+                >Powiększ zdjęcie <span>+</span></span
+              >
+            </button>
             <div
               class="gallery__controls"
               role="group"
@@ -91,49 +99,68 @@
               <button
                 class="thumbnail"
                 type="button"
-                aria-label="Myjka RINSA"
+                aria-label="Myjka w łazience"
                 aria-pressed="true"
                 aria-controls="gallery-image"
                 data-photo
-                data-alt="Myjka RINSA bez pędzli"
+                data-gallery-src="assets/rinsa-bathroom.webp"
+                data-alt="Myjka RINSA z pędzlami przy umywalce"
               >
                 <img
-                  src="assets/rinsa-rose-front.webp"
-                  width="64"
-                  height="64"
+                  src="assets/rinsa-bathroom-thumb.webp"
+                  width="180"
+                  height="225"
                   alt=""
                   loading="lazy"
-                />
-              </button>
-              <button
+                /></button
+              ><button
                 class="thumbnail"
                 type="button"
-                aria-label="Myjka z bliska"
+                aria-label="Pokrywa z góry"
                 aria-pressed="false"
                 aria-controls="gallery-image"
                 data-photo
-                data-alt="Myjka z bliska, widok pokrywy i przydymionej komory"
+                data-gallery-src="assets/rinsa-lid.webp"
+                data-alt="Widok pokrywy myjki z góry i pędzli w otworach"
               >
                 <img
-                  src="assets/rinsa-rose-detail.webp"
-                  width="64"
-                  height="64"
+                  src="assets/rinsa-lid-thumb.webp"
+                  width="180"
+                  height="225"
                   alt=""
                   loading="lazy"
-                />
-              </button>
-              <button
+                /></button
+              ><button
                 class="thumbnail"
                 type="button"
-                aria-label="Myjka z pędzlami obok"
+                aria-label="Wkładanie pędzla"
                 aria-pressed="false"
                 aria-controls="gallery-image"
-                data-alt="Myjka i pędzle na różowym podeście"
+                data-photo
+                data-gallery-src="assets/rinsa-in-use.webp"
+                data-alt="Wkładanie pędzla do myjki RINSA przy umywalce"
               >
                 <img
-                  src="assets/rinsa-rose-ritual.webp"
-                  width="64"
-                  height="64"
+                  src="assets/rinsa-in-use-thumb.webp"
+                  width="180"
+                  height="225"
+                  alt=""
+                  loading="lazy"
+                /></button
+              ><button
+                class="thumbnail"
+                type="button"
+                aria-label="Włosie w wodzie"
+                aria-pressed="false"
+                aria-controls="gallery-image"
+                data-photo
+                data-gallery-src="assets/rinsa-bristles.webp"
+                data-alt="Zbliżenie na włosie pędzli zanurzone w wodzie"
+              >
+                <img
+                  src="assets/rinsa-bristles-thumb.webp"
+                  width="180"
+                  height="225"
                   alt=""
                   loading="lazy"
                 />
@@ -143,11 +170,13 @@
           <div class="product__copy product__buybox">
             <p class="product__eyebrow">Elektryczna pielęgnacja pędzli</p>
             <h1 id="product-title">
-              Czyste pędzle.<br /><em>Piękny rytuał.</em>
+              Czyste pędzle.<br /><span class="heading-accent"
+                >Piękny rytuał.</span
+              >
             </h1>
             <p class="product__name">Elektryczna myjka do pędzli RINSA</p>
             <div class="product__pricing">
-              <p class="price">89,99 USD <small>brutto</small></p>
+              <p class="price">89,99 zł <small>brutto</small></p>
               <span>Darmowa dostawa</span>
             </div>
             <p class="product__delivery">
@@ -242,8 +271,8 @@
           <ol class="benefits">
             <li>
               <img
-                src="assets/rinsa-rose-front.webp"
-                alt="Przezroczysta komora myjki"
+                src="assets/rinsa-bathroom.webp"
+                alt="Myjka z pędzlami i wodą w komorze"
                 width="700"
                 height="700"
                 loading="lazy"
@@ -258,8 +287,8 @@
             </li>
             <li>
               <img
-                src="assets/rinsa-rose-detail.webp"
-                alt="Elastyczne otwory w pokrywie RINSA"
+                src="assets/rinsa-lid.webp"
+                alt="Widok otworów w pokrywie myjki z góry"
                 width="700"
                 height="700"
                 loading="lazy"
@@ -274,8 +303,8 @@
             </li>
             <li>
               <img
-                src="assets/rinsa-rose-ritual.webp"
-                alt="Myjka z przyciskiem na podstawie i pędzle obok"
+                src="assets/rinsa-in-use.webp"
+                alt="Pędzel wkładany do myjki przy umywalce"
                 width="700"
                 height="700"
                 loading="lazy"
@@ -320,7 +349,7 @@
               <summary>Ile kosztuje dostawa?</summary>
               <p>
                 Dostawa zamówienia RINSA jest darmowa. Cena jednej myjki to
-                89,99 USD brutto.
+                89,99 zł brutto.
               </p>
             </details>
             <details>
@@ -388,15 +417,10 @@
       </div>
       <div class="cart__filled" data-cart-filled hidden>
         <div class="cart__item">
-          <img
-            src="assets/rinsa-rose-front.webp"
-            alt=""
-            width="96"
-            height="96"
-          />
+          <img src="assets/rinsa-bathroom.webp" alt="" width="96" height="96" />
           <div>
             <h3>Myjka RINSA</h3>
-            <p>Perłowa biel · 89,99 USD / szt.</p>
+            <p>Perłowa biel · 89,99 zł / szt.</p>
             <div class="cart__quantity" role="group" aria-label="Ilość">
               <button
                 type="button"
@@ -428,7 +452,7 @@
           </div>
           <div>
             <dt>Razem brutto</dt>
-            <dd data-cart-total aria-live="polite">89,99 USD</dd>
+            <dd data-cart-total aria-live="polite">89,99 zł</dd>
           </div>
         </dl>
         <p class="cart__note">
@@ -438,6 +462,22 @@
           >Wróć do produktu</a
         >
       </div>
+    </dialog>
+    <dialog
+      class="photo-viewer"
+      id="photo-viewer"
+      aria-label="Powiększone zdjęcie produktu"
+    >
+      <form method="dialog">
+        <button
+          class="photo-viewer__close"
+          type="submit"
+          aria-label="Zamknij zdjęcie"
+        >
+          ×
+        </button>
+      </form>
+      <img id="photo-viewer-image" alt="" width="1122" height="1402" />
     </dialog>
   </body>
 </html>
